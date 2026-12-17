@@ -2,7 +2,7 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ld250_tm12x_onrobot">
   <xacro:arg name="gripper" default="rg2"/>
   <xacro:arg name="mount_xyz" default="0 0 0"/>
-  <xacro:arg name="mount_rpy" default="0 0 0"/>
+  <xacro:arg name="mount_rpy" default="0 0 1.57079632679"/>
   <xacro:arg name="tcp_xyz" default="0 0 0"/>
   <xacro:arg name="tcp_rpy" default="0 0 0"/>
   <xacro:property name="gripper" value="$(arg gripper)"/>
@@ -48,8 +48,23 @@
     <xacro:unsupported_onrobot_gripper/>
   </xacro:unless>
 
+  <xacro:include filename="$(find grasping_description)/xacro/tmee-spacer/tmee-spacer.urdf.xacro"/>
+  <xacro:include filename="$(find grasping_description)/xacro/camera/camera-mount.urdf.xacro"/>
+  <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro"/>
+  <xacro:tmee_spacer parent="flange" xyz="0 0 0" rpy="0 0 0"/>
+  <xacro:camera_mount parent="tmee_spacer_link" xyz="0 0 0.055" rpy="0 0 3.14"/>
+  <xacro:sensor_d435 parent="camera_mount_link" name="camera">
+    <origin xyz="0 -0.085 0.043" rpy="0 -1.57 1.57"/>
+  </xacro:sensor_d435>
+  <link name="onrobot_camera_adapter"/>
+  <joint name="onrobot_camera_adapter_joint" type="fixed">
+    <parent link="camera_mount_link"/>
+    <child link="onrobot_camera_adapter"/>
+    <origin xyz="0 0 0.008"/>
+  </joint>
+
   <joint name="onrobot_mount_joint" type="fixed">
-    <parent link="flange"/>
+    <parent link="onrobot_camera_adapter"/>
     <child link="${'onrobot_' + gripper + '_base_link'}"/>
     <origin xyz="$(arg mount_xyz)" rpy="$(arg mount_rpy)"/>
   </joint>

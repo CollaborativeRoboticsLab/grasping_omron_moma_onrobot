@@ -102,7 +102,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('gripper', default_value='rg2', choices=['rg2', 'rg6', 'vg10', 'vgc10']),
         DeclareLaunchArgument('mount_xyz', default_value='0 0 0'),
-        DeclareLaunchArgument('mount_rpy', default_value='0 0 0'),
+        DeclareLaunchArgument('mount_rpy', default_value='0 0 1.57079632679'),
         DeclareLaunchArgument('tcp_xyz', default_value='0 0 0'),
         DeclareLaunchArgument('tcp_rpy', default_value='0 0 0'),
         DeclareLaunchArgument('gz_args', default_value='-r'),

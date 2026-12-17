@@ -31,8 +31,9 @@ ros2 launch grasping_onrobot_omron_moma gazebo.launch.py gripper:=rg2
 
 For a headless server, add `gz_args:="-r -s"`. Set `motion_execution:=true`
 to include the generic grasping motion-execution and feasibility nodes. The
-world is empty and the LD250 base is fixed; mobile driving, Nav2, a wrist
-camera, and physical hardware bringup are not configured here.
+world is empty and the LD250 base is fixed; mobile driving, Nav2, wrist camera
+streams, and physical hardware bringup are not configured here. The robot
+description includes the wrist camera and its mount.
 
 For RG2 and RG6, the simulated action server exposes
 `/onrobot_rg2/gripper_command` or `/onrobot_rg6/gripper_command`. Its position
@@ -49,8 +50,9 @@ simulated. The OnRobot hardware action servers do not yet execute commands.
 ## Calibration
 
 `mount_xyz`, `mount_rpy`, `tcp_xyz`, and `tcp_rpy` are launch arguments in
-meters and radians. The TCP transform is relative to the gripper base link.
-Their zero defaults are placeholders, not calibrated adapter or tool poses.
+meters and radians. The mount transform is relative to the wrist camera adapter;
+the TCP transform is relative to the gripper base link. The default mount yaw
+is 90 degrees; these poses are placeholders, not calibrated measurements.
 Calibrate the mounting, TCP, joint limits, and collision exclusions before any
 hardware use. The RG linkage collision exclusions are intended for simulation
 and require validation on the actual assembly.
